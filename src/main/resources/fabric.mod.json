@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "pvphud",
+  "version": "${version}",
+  "name": "PvP HUD",
+  "description": "HUD configurável para PvP: FPS, CPS, ping, combo, armadura, teclas, holograma do personagem e tempo de jogo por servidor.",
+  "authors": ["SeuNome"],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/pvphud",
+    "sources": "https://github.com/SEU_USUARIO/pvphud",
+    "issues": "https://github.com/SEU_USUARIO/pvphud/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/pvphud/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.pvphud.PvpHudClient"],
+    "modmenu": ["com.pvphud.ModMenuIntegration"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": { "modmenu": "*" }
+}
