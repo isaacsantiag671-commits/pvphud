@@ -6,6 +6,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.InventoryScreen;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.ItemStack;
 
 import java.util.ArrayList;
@@ -13,10 +14,12 @@ import java.util.List;
 
 public class HudRenderer {
     private static final int HOLO_W = 50, HOLO_H = 80;
+    private static final EquipmentSlot[] ARMOR = {
+            EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
     public static void render(DrawContext ctx, RenderTickCounter tick) {
         MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc.player == null || mc.options.hudHidden || mc.getDebugHud().shouldShowDebugHud()) return;
+        if (mc.player == null || mc.options.hudHidden) return;
         draw(ctx, mc);
     }
 
@@ -54,8 +57,8 @@ public class HudRenderer {
                 + (holoH > 0 ? holoH + 4 : 0);
         if (totalH == 0) return;
 
-        ctx.getMatrices().push();
-        ctx.getMatrices().scale(c.scale, c.scale, 1f);
+        ctx.getMatrices().pushMatrix();
+        ctx.getMatrices().scale(c.scale, c.scale);
         int x = Math.round(c.x / c.scale);
         int y = Math.round(c.y / c.scale);
 
@@ -76,11 +79,11 @@ public class HudRenderer {
         if (c.armor) {
             cy += 4;
             int ax = x;
-            for (int i = 3; i >= 0; i--) {
-                ItemStack st = mc.player.getInventory().armor.get(i);
+            for (EquipmentSlot slot : ARMOR) {
+                ItemStack st = mc.player.getEquippedStack(slot);
                 if (!st.isEmpty()) {
                     ctx.drawItem(st, ax, cy);
-                    ctx.drawItemInSlot(tr, st, ax, cy);
+                    ctx.drawStackOverlay(tr, st, ax, cy);
                 }
                 ax += 18;
             }
@@ -91,7 +94,7 @@ public class HudRenderer {
             cy += 4;
             drawHologram(ctx, mc, x, cy);
         }
-        ctx.getMatrices().pop();
+        ctx.getMatrices().popMatrix();
     }
 
     /** Boneco do jogador com moldura "holográfica" (ciano translúcido + linhas) que olha de um lado pro outro. */
@@ -120,7 +123,7 @@ public class HudRenderer {
     private static void key(DrawContext ctx, TextRenderer tr, String label, int x, int y, int w, int h, boolean down) {
         ctx.fill(x, y, x + w, y + h, down ? 0xAAFFFFFF : 0x66000000);
         int tw = tr.getWidth(label);
-        ctx.drawText(tr, label, x + (w - tw) / 2, y + (h - 8) / 2, down ? 0x000000 : 0xFFFFFF, false);
+        ctx.drawText(tr, label, x + (w - tw) / 2, y + (h - 8) / 2, down ? 0xFF000000 : 0xFFFFFFFF, false);
     }
 
     private static int ping(MinecraftClient mc) {

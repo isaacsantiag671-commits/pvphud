@@ -30,7 +30,7 @@ public class HudConfig {
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("pvphud.json");
     public static HudConfig INSTANCE = new HudConfig();
 
-    public int color() { return COLORS[Math.floorMod(colorIndex, COLORS.length)]; }
+    public int color() { return 0xFF000000 | COLORS[Math.floorMod(colorIndex, COLORS.length)]; }
 
     public static void load() {
         try {

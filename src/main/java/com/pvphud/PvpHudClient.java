@@ -36,7 +36,7 @@ public class PvpHudClient implements ClientModInitializer {
         PlaytimeTracker.load();
 
         openKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.pvphud.open", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "category.pvphud"));
+                "key.pvphud.open", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, KeyBinding.Category.MISC));
 
         ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> PlaytimeTracker.onJoin(client));
@@ -45,7 +45,7 @@ public class PvpHudClient implements ClientModInitializer {
         HudRenderCallback.EVENT.register(HudRenderer::render);
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
-            if (world.isClient && entity instanceof LivingEntity) {
+            if (world.isClient() && entity instanceof LivingEntity) {
                 combo++;
                 lastHit = System.currentTimeMillis();
             }

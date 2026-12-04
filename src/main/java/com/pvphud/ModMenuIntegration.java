@@ -1,11 +1,6 @@
 package com.pvphud;
 
-import com.terraformersmc.modmenu.api.ConfigScreenFactory;
-import com.terraformersmc.modmenu.api.ModMenuApi;
-
-public class ModMenuIntegration implements ModMenuApi {
-    @Override
-    public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        return ConfigScreen::new;
-    }
+/** Não utilizado nesta versão (integração com Mod Menu removida). Pode ser apagado. */
+final class ModMenuIntegration {
+    private ModMenuIntegration() {}
 }

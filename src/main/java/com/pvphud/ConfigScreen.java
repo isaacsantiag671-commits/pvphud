@@ -92,11 +92,11 @@ public class ConfigScreen extends Screen {
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         super.render(ctx, mouseX, mouseY, delta);
-        ctx.drawCenteredTextWithShadow(textRenderer, title, width / 2, 14, 0xFFFFFF);
+        ctx.drawCenteredTextWithShadow(textRenderer, title, width / 2, 14, 0xFFFFFFFF);
         if (client != null && client.player != null) {
             HudRenderer.draw(ctx, client);
         } else {
-            ctx.drawTextWithShadow(textRenderer, "Entre em um mundo/servidor para ver a pré-visualização", 8, 40, 0xAAAAAA);
+            ctx.drawTextWithShadow(textRenderer, "Entre em um mundo/servidor para ver a pré-visualização", 8, 40, 0xFFAAAAAA);
         }
     }
 
