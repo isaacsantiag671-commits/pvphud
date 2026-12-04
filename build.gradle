@@ -1,23 +1,16 @@
 plugins {
-  id 'fabric-loom' version '1.9-SNAPSHOT'
-    id 'com.modrinth.minotaur' version '2.+'
+    id 'fabric-loom' version '1.16.3'
 }
 
 version = project.mod_version
 group = project.maven_group
 base { archivesName = project.archives_base_name }
 
-repositories {
-    maven { url = 'https://maven.terraformersmc.com/releases/' } // Mod Menu
-}
-
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    // Opcional: botão de config dentro do Mod Menu (só compila contra, não é obrigatório em runtime)
-    modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {
@@ -33,19 +26,3 @@ java {
 }
 
 jar { from("LICENSE") }
-
-// Publicar no Modrinth:  MODRINTH_TOKEN=xxx gradle modrinth
-modrinth {
-    token = System.getenv("MODRINTH_TOKEN")
-    projectId = project.modrinth_project_id   // slug ou ID do projeto criado no Modrinth
-    versionNumber = project.version
-    versionType = "release"
-    uploadFile = remapJar
-    gameVersions = [project.minecraft_version]
-    loaders = ["fabric", "quilt"]
-    changelog = "Holograma do personagem, tempo de sessão/total por servidor, suporte ao Mod Menu."
-    dependencies {
-        required.project "fabric-api"
-        optional.project "modmenu"
-    }
-}
